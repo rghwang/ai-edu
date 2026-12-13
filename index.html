@@ -137,8 +137,8 @@
   </section>
 
   <section>
-    <div class="sec-head">앞으로의 커리큘럼 · W17~W24</div>
-    <h2 class="sec-title">관심사로 만들며 자립을 키운다</h2>
+    <div class="sec-head">앞으로의 커리큘럼 · W20~W24</div>
+    <h2 class="sec-title">다음 수업에서 이어갈 것</h2>
     <p class="sec-lead">매주 중심은 '자립 스킬' 하나. 확인은 수업 안에서 끝내고, 집에서는 <b>끌리면 더 파볼 것</b>만 남긴다. 뒤로 갈수록 선생님 도움은 줄고 아이가 스스로 끌고 간다.</p>
 
     <div id="phase1List"></div>
@@ -191,11 +191,11 @@
     {id:'multi', wk:'W14', title:'같은 세계에서 만나기 (GitHub·Vercel·Supabase)', note:'각자 캐릭터로 돌아다니고 지나간 자리에 발자국이 남는 멀티플레이 게임을 함께 제작 — 세 도구의 역할, 실시간 구독, 남는 데이터와 사라지는 데이터. 초등은 기존 프로젝트에 기여(브랜치·PR), 중등은 자기 앱 설계. 수업 중 지뢰 기능이 추가됨', tag:'good', tagText:'완료', links:[{label:'🖥️ 슬라이드', href:'w14-slides.html'},{label:'🎮 게임 열기', href:'https://our-class-space.vercel.app'},{label:'🐾 참여 가이드', href:'join.html'},{label:'💻 코드(GitHub)', href:'https://github.com/rghwang/class-space'}]},
     {id:'jaso', wk:'W15', title:'자기소개서를 내 손으로', note:'영재교육원 자기소개서 세 문항(소프트웨어·책·저자에게 할 질문)을 각 200자로 직접 썼다. AI는 대신 쓰지 않고 인터뷰어·거울·심사위원 역할만 — 규정상 대필 시 합격이 취소된다. 마지막엔 Gemini 음성 대화로 모의 면접까지. 서울교대 인공지능영재교육원 지원(쌍둥이 5학년 과정, 사촌 6학년 과정)', tag:'good', tagText:'완료', links:[{label:'🖥️ 슬라이드', href:'w15-slides.html'}]},
     {id:'smallai', wk:'W16', title:'AI 고르기 (크기·생각 시간)', note:'AI 안에 든 진짜 숫자를 꺼내 보고(학습 전·후 가중치 비교), 우리가 직접 만든 tiny·small·large를 나란히 돌려 크기가 하는 일과 “크기만 키워선 안 되는” 이유를 확인했다. 그래픽카드가 왜 필요한지, DGX Spark와 Claude는 어디서 도는지, 회사 모델은 왜 크기를 안 알려주는지(가격이 힌트). 그다음 Claude에서 모델과 Effort를 직접 바꿔 세 가지 실험을 하고 “언제 작은 걸 쓸지” 기준을 만들었다', tag:'good', tagText:'완료', links:[{label:'🖥️ 슬라이드', href:'w16-slides.html'}]},
+    {id:'homework-tools', wk:'W17', title:'디지털 과제 제출 완전 정복', note:'컴퓨터·태블릿·핸드폰으로 Google Docs 문서를 만들고 OctoStudio 화면 캡처와 손글씨 스캔을 넣는다. PDF와 MP4를 직접 만들고, 과제 사이트 로그인부터 파일 첨부·제출 완료 확인까지 전 과정을 실습한다', tag:'good', tagText:'완료', links:[{label:'🖥️ 수업 자료(슬라이드)', href:'w17-slides.html'}]},
+    {id:'js-basics', wk:'W18', title:'JavaScript 기초와 실습', note:'코드를 읽고 결과를 예상한 뒤 직접 고쳐 실행한다. 변수(let·const), 값의 종류, 연산자, 조건문, for·while 반복문, 함수와 return을 배우고 퀴즈 채점기·판정 프로그램으로 모든 개념을 연결한다', tag:'good', tagText:'완료', links:[{label:'🖥️ 수업 자료(슬라이드)', href:'w18-slides.html'},{label:'⌨️ JavaScript 실습장', href:'w18-js-lab.html'}]},
+    {id:'ai-research-explore', wk:'W19', title:'AI 연구자와 미래 탐험 — 스스로 조사하고 이야기하기', note:'Kevin Frans 등 AI 연구자의 이야기를 보고 호기심을 갖는다. 각자 ChatGPT에서 게임 AI·AI가 배우는 법·사진 이해·AI 연구자의 보상·AI의 미래를 질문하고, 발견한 내용을 서로 공유하고 토론한다. 긴 질문 복사나 논문 읽기 대신 쉬운 질문으로 탐험한다.', tag:'good', tagText:'완료', links:[{label:'🖥️ 참여형 수업 슬라이드', href:'ai-researcher-vision.html'}]},
   ];
   var phase1 = [
-    {id:'homework-tools', wk:'W17', skill:'디지털 과제 제출 완전 정복', desc:'컴퓨터·태블릿·핸드폰으로 Google Docs 문서를 만들고 OctoStudio 화면 캡처와 손글씨 스캔을 넣는다. PDF와 MP4를 직접 만들고, 과제 사이트 로그인부터 파일 첨부·제출 완료 확인까지 전 과정을 실습한다', mission:'내 기기에서 화면 캡처 한 장을 찍고 어디에 저장됐는지 찾아보기', links:[{label:'🖥️ 수업 자료(슬라이드)', href:'w17-slides.html'}]},
-    {id:'js-basics', wk:'W18', skill:'JavaScript 기초와 실습', desc:'코드를 읽고 결과를 예상한 뒤 직접 고쳐 실행한다. 변수(let·const), 값의 종류, 연산자, 조건문, for·while 반복문, 함수와 return을 배우고 퀴즈 채점기·판정 프로그램으로 모든 개념을 연결한다', mission:'실습장에서 코드의 숫자 하나를 바꾸고 결과가 어떻게 달라졌는지 설명해보기', links:[{label:'🖥️ 수업 자료(슬라이드)', href:'w18-slides.html'},{label:'⌨️ JavaScript 실습장', href:'w18-js-lab.html'}]},
-    {id:'ai-research-explore', wk:'W19', skill:'AI 연구자와 미래 탐험 — 스스로 조사하고 이야기하기', desc:'Kevin Frans 등 AI 연구자의 이야기를 보고 호기심을 갖는다. 각자 ChatGPT에서 게임 AI·AI가 배우는 법·사진 이해·AI 연구자의 보상·AI의 미래를 질문하고, 발견한 내용을 서로 공유하고 토론한다. 긴 질문 복사나 논문 읽기 대신 쉬운 질문으로 탐험한다.', mission:'오늘 가장 신기했던 사실 하나와 더 궁금해진 질문 하나를 이야기해보기', links:[{label:'🖥️ 참여형 수업 슬라이드', href:'ai-researcher-vision.html'}]},
     {id:'w15', wk:'W20', skill:'AI 에이전트', desc:'스스로 일하는 AI — 챗봇 vs 에이전트, 목표·규칙·완료 기준, 안전(로그인·결제·올리기 ✕) + 자유 과제 시작', mission:'에이전트에게 맡기면 재미있을 것 같은 일 떠올려보기 — 실제로 시켜봐도 좋고 아니어도 좋음', links:[{label:'🖥️ 수업 자료(슬라이드)', href:'w19-slides.html'}]},
     {id:'w14', wk:'W21', skill:'세로 드라마 만들기 (MiniMax H3)', desc:'한 팀이 30~45초 한국어 세로 드라마 제작 — 이야기·인물/장소 바이블, 화자별 한 줄 촬영, 소리·화면 합격 검사, 통과본 편집·자막', mission:'좋아하는 짧은 영상 하나를 골라 몇 컷으로 찍었는지 세어보기 — 궁금할 때만', links:[{label:'🖥️ 수업 자료(슬라이드)', href:'w20-slides.html'}]},
     {id:'graph', wk:'W22', skill:'정말 안 되는 걸까 (한붓그리기)', desc:'쾨니히스베르크 다리 — 지도를 점과 선으로 바꾸고, 홀수점을 세어 불가능함을 스스로 증명한다. 다음 주부터 매 수업 첫 15분 사고력 루틴 시작', mission:'주변에서 한붓그리기 되는 모양 찾아보기 — 봉투, 도형, 동네 지도 아무거나', links:[{label:'🖥️ 수업 자료(슬라이드)', href:'w21-slides.html'}]},
@@ -219,8 +219,7 @@
     }catch(e){ /* sandboxed: keep in-memory */ }
     // defaults — '지금까지 해온 것'은 이력이므로 저장값과 무관하게 항상 완료 처리
     past.forEach(function(it){ state.status[it.id]='done'; });
-    // W17~W18 completed in class; preserve later user-set statuses.
-    phase1.concat(phase2).forEach(function(it){ if(it.wk==='W17'||it.wk==='W18') state.status[it.id]='done'; else if(!state.status[it.id]) state.status[it.id]='todo'; });
+    phase1.concat(phase2).forEach(function(it){ if(!state.status[it.id]) state.status[it.id]='todo'; });
   }
   function save(){
     try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){ /* ignore */ }
