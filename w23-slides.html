@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>W22 · 1부 · 코드를 읽는 눈 (변수·문자열·연산)</title>
+<title>W23 · 세로 드라마 만들기</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;600;700;800&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -28,218 +28,285 @@
 <div class="deck" id="deck">
 
   <section class="slide active">
-    <div class="eyebrow">W22 · 1부 · 코드를 읽는 눈</div>
-    <h1>AI가 쓰고<br><span class="hi">내가 읽는다</span></h1>
+    <div class="eyebrow">W23 · AI 영상 제작</div>
+    <h1>세로 드라마<br><span class="hi">만들기</span></h1>
     <div class="rule"></div>
-    <p class="lead">변수 · 문자열 · 연산.<br>오늘은 <b class="hi-t">한 줄도 처음부터 쓰지 않는다.</b> 대신 남이 쓴 코드를 끝까지 읽는다.</p>
+    <p class="lead">MiniMax H3와 외부 AI 컴퓨터(DGX Spark)로<br><b class="hi-t">한국어 대사가 있는 30~45초 드라마</b>를 한 팀이 함께 만든다.</p>
   </section>
 
   <section class="slide">
-    <div class="eyebrow clay">인정하고 시작하자</div>
-    <h2>우리는 1년 동안<br><span class="hi">읽은 적이 없다</span></h2>
-    <div class="grid g2">
-      <div class="card teal"><div class="k">해온 것</div><h3>만들기</h3><p>게임, 아케이드 업로드, 멀티플레이, 배포까지. 진짜로 돌아가는 걸 만들었다.</p></div>
-      <div class="card clay"><div class="k">안 해본 것</div><h3>읽기</h3><p>그 코드가 왜 그렇게 생겼는지는 넘어갔다. 안 되면 “고쳐줘”라고 했다.</p></div>
-    </div>
-    <div class="kicker">읽을 줄 모르면 <span class="hi">고칠 곳을 못 짚는다.</span> 그래서 매번 통째로 다시 만들게 된다.</div>
-  </section>
-
-  <section class="slide">
-    <div class="eyebrow teal">오늘의 순서</div>
-    <h2>거꾸로<br><span class="hi-t">간다</span></h2>
-    <div class="flow">
-      <div class="step"><div class="n">01</div><div class="t">문제를 고른다</div><div class="d">아주 작은 것. 점수판, 인사말.</div></div>
-      <div class="step"><div class="n">02</div><div class="t">AI가 코드를 쓴다</div><div class="d">읽을 수 있게 써달라고 시킨다.</div></div>
-      <div class="step"><div class="n">03</div><div class="t">내가 읽는다</div><div class="d">오늘의 본 게임. 4동작으로.</div></div>
-      <div class="step"><div class="n">04</div><div class="t">내가 설명한다</div><div class="d">AI가 내 설명을 채점한다.</div></div>
-    </div>
-    <div class="kicker">03이 가장 오래 걸린다. 02는 10초면 끝난다 — <span class="hi">거기가 수업이 아니다.</span></div>
-  </section>
-
-  <section class="slide">
-    <div class="eyebrow gold">오늘의 도구</div>
-    <h2>읽기 <span class="hi-g">4동작</span></h2>
-    <div class="grid g2">
-      <div class="card teal"><div class="k">01</div><h3>한국어로 바꿔 말하기</h3><p>한 줄씩 소리 내어. “점수라는 이름표에 0을 붙인다.”</p></div>
-      <div class="card gold"><div class="k">02</div><h3>값을 표에 적기</h3><p>줄이 넘어갈 때마다 변수가 뭐가 되는지 손으로 적는다.</p></div>
-      <div class="card clay"><div class="k">03</div><h3>예측하고 실행</h3><p>결과를 먼저 종이에 적고, 그다음 돌린다. 틀리면 거기가 모르는 곳.</p></div>
-      <div class="card"><div class="k">04</div><h3>한 군데 고장 내기</h3><p>일부러 부순다. 무슨 에러가 나는지 본다. 가장 빨리 배우는 방법.</p></div>
-    </div>
-  </section>
-
-  <section class="slide">
-    <div class="eyebrow">AI에게 시키는 법</div>
-    <h2>“읽을 수 있는” 코드를<br><span class="hi">따로 요구</span>해야 한다</h2>
-    <div class="prompt"><span class="lbl">문제</span>  <span class="val">게임 점수판을 만들어줘. 점수가 올라가는 걸 화면에 보여줘.</span>
-
-<span class="lbl">조건</span>  나는 <span class="val">초등학생</span>이고 이 코드를 <span class="val">읽어서 이해</span>할 거야.
-       ① 한 줄에 한 가지만 해줘
-       ② 이름을 <span class="val">길고 뜻이 보이게</span> 지어줘 (s 말고 score)
-       ③ 짧게 줄이는 문법은 쓰지 마 (삼항연산자, 화살표 줄임)
-       ④ <span class="val">주석은 달지 마</span> — 주석 없이 읽을 수 있어야 해
-       ⑤ 다 쓴 뒤에 설명하지 마. 나는 <span class="val">코드만</span> 볼 거야.</div>
-  </section>
-
-  <section class="slide">
-    <div class="eyebrow clay">왜 주석을 막나</div>
-    <h2>주석이 있으면<br><span class="hi">코드를 안 읽는다</span></h2>
-    <div class="grid g2">
-      <div class="card clay"><div class="k">주석이 있으면</div><h3>한글만 읽고 넘어간다</h3><p>“// 점수를 1 올린다” — 이걸 읽고 다 안 것 같지만, 코드는 한 글자도 안 봤다.</p></div>
-      <div class="card teal"><div class="k">주석이 없으면</div><h3>코드를 볼 수밖에 없다</h3><p>읽고 나서 내가 주석을 직접 단다. 그게 오늘의 숙제다.</p></div>
-    </div>
-    <div class="kicker">오늘은 <span class="hi-t">내가 주석을 다는 사람</span>이다. AI가 아니라.</div>
-  </section>
-
-  <section class="slide">
-    <div class="eyebrow teal">01 · 변수</div>
-    <h2>값에 <span class="hi-t">이름표</span>를<br>붙이는 일</h2>
-    <div class="prompt">let score = 0;
-let playerName = "민준";
-
-score = score + 10;
-score = score + 5;</div>
-    <div class="kicker">“상자에 넣는다”는 설명은 나중에 헷갈린다. <span class="hi">이름표를 값에 붙인다</span>고 읽자 — 이름표는 떼서 다른 값에 붙일 수 있다.</div>
-  </section>
-
-  <section class="slide">
-    <div class="eyebrow gold">읽기 2동작 · 값 추적표</div>
-    <h2>줄이 넘어갈 때마다<br><span class="hi-g">손으로 적는다</span></h2>
-    <div class="prompt"><span class="lbl">줄</span>                        <span class="lbl">score</span>   <span class="lbl">playerName</span>
-let score = 0;              <span class="val">0</span>       —
-let playerName = "민준";     <span class="val">0</span>       <span class="val">"민준"</span>
-score = score + 10;         <span class="val">10</span>      <span class="val">"민준"</span>
-score = score + 5;          <span class="val">15</span>      <span class="val">"민준"</span></div>
-    <div class="kicker">이 표를 채울 수 있으면 <span class="hi-t">그 코드는 읽은 것</span>이다. 못 채우면 아직 못 읽은 것이다.</div>
-  </section>
-
-  <section class="slide">
-    <div class="eyebrow clay">가장 큰 오해</div>
-    <h2><span class="hi">=</span> 는<br>“같다”가 아니다</h2>
-    <div class="grid g2">
-      <div class="card clay"><div class="k">수학에서</div><h3>score = score + 1</h3><p>“어떤 수가 자기보다 1 큰 수와 같다”? 그런 수는 없다. 말이 안 된다.</p></div>
-      <div class="card teal"><div class="k">코드에서</div><h3>오른쪽을 먼저 계산한다</h3><p>score + 1 을 먼저 구하고, 그 값에 score 이름표를 다시 붙인다. 순서가 있다.</p></div>
-    </div>
-    <div class="kicker">그래서 <span class="hi-t">오른쪽부터 읽는다.</span> 이 한 가지만 알아도 코드가 갑자기 읽힌다.</div>
-  </section>
-
-  <section class="slide">
-    <div class="eyebrow">고장 내기 1</div>
-    <h2>일부러<br><span class="hi">부숴본다</span></h2>
-    <ul class="plain">
-      <li data-n="01"><b><code>let score = 0;</code> 줄을 지운다</b> — 무슨 에러가 나나? 그 에러 문장을 그대로 적어둔다</li>
-      <li data-n="02"><b><code>score</code> 를 전부 <code>s</code> 로 바꾼다</b> — 돌아가나? 돌아간다면, 이름은 누구를 위한 걸까</li>
-      <li data-n="03"><b>한 군데만 <code>s</code> 로 바꾼다</b> — 이번엔 어떻게 되나</li>
-      <li data-n="04"><b><code>score = score + 10;</code> 두 줄의 순서를 바꾼다</b> — 결과가 달라지나</li>
-    </ul>
-    <div class="kicker">에러 메시지는 <span class="hi-t">잔소리가 아니라 힌트</span>다. 오늘 본 에러를 세 개 모아 오자.</div>
-  </section>
-
-  <section class="slide">
-    <div class="eyebrow teal">02 · 문자열</div>
-    <h2>글자는 <span class="hi-t">따옴표</span>를<br>입고 다닌다</h2>
-    <div class="prompt">let playerName = "민준";
-let greeting = "안녕, " + playerName + "!";
-
-console.log(greeting);</div>
-    <div class="kicker">따옴표 안은 <span class="hi">글자 그대로</span>다. 따옴표 밖의 <code>playerName</code> 은 이름표라서 값으로 바뀐다.<br>같은 글자라도 <span class="hi-t">안에 있느냐 밖에 있느냐</span>로 뜻이 완전히 달라진다.</div>
-  </section>
-
-  <section class="slide">
-    <div class="eyebrow gold">직접 해볼 실험</div>
-    <h2>이 둘은<br><span class="hi-g">왜 다를까</span></h2>
-    <div class="prompt"><span class="lbl">A</span>   console.log( 3 + 4 );        →  <span class="val">7</span>
-<span class="lbl">B</span>   console.log( "3" + 4 );      →  <span class="val">"34"</span>
-
-<span class="lbl">C</span>   console.log( "3" + "4" );    →  ?
-<span class="lbl">D</span>   console.log( "3" * 4 );      →  ?</div>
-    <div class="kicker">C와 D는 <span class="hi">먼저 예측</span>하고 실행한다. D가 놀랍다면, 그게 오늘 제일 중요한 발견이다.</div>
-  </section>
-
-  <section class="slide">
-    <div class="eyebrow clay">고장 내기 2</div>
-    <h2>따옴표를<br><span class="hi">하나만</span> 지운다</h2>
-    <div class="grid g2">
-      <div class="card clay"><div class="k">해볼 것</div><h3>"안녕, " 의 뒤쪽 따옴표 삭제</h3><p>에러가 어디를 가리키나? 진짜 잘못된 줄과 같은 줄인가?</p></div>
-      <div class="card teal"><div class="k">알게 되는 것</div><h3>에러 위치는 자주 어긋난다</h3><p>컴퓨터는 “여기서 이상해졌다”고 말할 뿐, 원인이 거기 있다는 뜻은 아니다.</p></div>
-    </div>
-    <div class="kicker">이게 앞으로 <span class="hi-t">디버깅</span>의 전부다 — 에러가 가리킨 곳부터 <span class="hi">위로 거슬러</span> 올라간다.</div>
-  </section>
-
-  <section class="slide">
-    <div class="eyebrow teal">03 · 연산</div>
-    <h2>문제 · <span class="hi-t">데미지 계산기</span></h2>
-    <div class="prompt">let attack = 12;
-let defense = 5;
-let critical = 2;
-
-let damage = (attack - defense) * critical;</div>
-    <div class="kicker">괄호가 없으면 어떻게 되나? <span class="hi">괄호를 지우고</span> 다시 계산해 본다.<br>값 추적표를 한 번 더 그린다 — 이번엔 <span class="hi-t">damage 한 칸</span>을 채우기 위해 머릿속으로 세 단계를 거쳐야 한다.</div>
-  </section>
-
-  <section class="slide">
-    <div class="eyebrow gold">잘 쓰이는 것</div>
-    <h2>나머지 <span class="hi-g">%</span> 는<br>생각보다 자주 나온다</h2>
-    <div class="prompt">10 % 3   →  <span class="val">1</span>      (10을 3으로 나눈 나머지)
- 7 % 2   →  <span class="val">1</span>      홀수
- 8 % 2   →  <span class="val">0</span>      짝수</div>
-    <div class="kicker">“짝수인가?”를 코드로 묻는 방법이다. 2부 <span class="hi-t">조건문</span>에서 바로 다시 만난다.</div>
-  </section>
-
-  <section class="slide">
-    <div class="eyebrow">읽기 4동작 · 마지막</div>
-    <h2>이번엔 내가<br><span class="hi">설명하고</span> AI가 채점한다</h2>
-    <div class="prompt">아래는 내가 읽은 코드와, 내가 한 설명이야.
-
-<span class="lbl">코드</span>  (코드 붙여넣기)
-<span class="lbl">내 설명</span>  (내가 한 줄씩 한국어로 쓴 것)
-
-<span class="val">내 설명에서 틀린 곳만</span> 짚어줘.
-맞는 설명을 대신 써주지는 마. <span class="val">어디가 틀렸는지만</span> 말해줘.
-내가 빠뜨린 줄이 있으면 그 줄 번호만 알려줘.</div>
-    <div class="kicker">AI에게 <span class="hi">설명을 시키면</span> 내가 이해한 게 아니다. 순서를 뒤집어야 내 것이 된다.</div>
-  </section>
-
-  <section class="slide">
-    <div class="eyebrow gold">오늘의 증거</div>
-    <h2>내 게임 코드에서<br><span class="hi-g">변수 다섯 개</span> 찾기</h2>
-    <p class="lead">작년에 만든 내 게임을 연다.<br>오늘 배운 것이 <b class="hi-t">진짜로 거기 들어 있다</b>는 걸 눈으로 확인한다.</p>
+    <div class="eyebrow gold">오늘의 결과물</div>
+    <h2>한 팀 · 한 작품 ·<br><span class="hi-g">세로 9:16</span></h2>
     <div class="grid g3">
-      <div class="card teal"><div class="k">찾을 것 1</div><h3>변수 5개</h3><p>이름만 보고 무엇을 담는지 말해본다</p></div>
-      <div class="card gold"><div class="k">찾을 것 2</div><h3>문자열 3개</h3><p>화면에 보이는 글자는 코드 어디에 있나</p></div>
-      <div class="card clay"><div class="k">찾을 것 3</div><h3>계산 1줄</h3><p>점수나 속도가 바뀌는 줄을 짚는다</p></div>
+      <div class="card"><div class="k">길이</div><h3>30~45초</h3><p>짧지만 상황과 반전이 보인다.</p></div>
+      <div class="card teal"><div class="k">대사</div><h3>한국어 4줄</h3><p>한 사람이 한 줄씩 맡는다. 한 테이크엔 한 사람의 한 줄만.</p></div>
+      <div class="card clay"><div class="k">마지막</div><h3>다음이 궁금한 훅</h3><p>“그래서 어떻게 됐지?”가 남는다.</p></div>
     </div>
-    <div class="kicker">못 찾겠으면 AI에게 물어도 된다 — 단, <span class="hi">“어디 있어?”까지만</span>. “무슨 뜻이야?”는 내가 먼저 답한다.</div>
+  </section>
+
+  <section class="slide">
+    <div class="eyebrow teal">먼저 바꿀 생각</div>
+    <h2>AI 영상은 완성품이 아니라<br><span class="hi-t">촬영한 재료</span>다</h2>
+    <div class="grid g2">
+      <div class="card clay"><div class="k">한 번에 부탁</div><h3>“드라마 하나 만들어줘”</h3><p>얼굴, 옷, 장소, 대사와 입 모양이 중간에 바뀌기 쉽다.</p></div>
+      <div class="card teal"><div class="k">우리 방식</div><h3>한 줄씩 촬영하고 검사</h3><p>통과한 움직이는 영상만 골라 마지막에 이어 붙인다.</p></div>
+    </div>
+    <div class="kicker">영상 AI는 <span class="hi">감독 없이 혼자 완성하는 기계</span>가 아니다.</div>
+  </section>
+
+  <section class="slide">
+    <div class="eyebrow">전체 지도</div>
+    <h2>드라마 제작 · 5단계</h2>
+    <div class="flow">
+      <div class="step"><div class="n">01</div><div class="t">이야기</div><div class="d">상황·반전·마지막 훅</div></div>
+      <div class="step"><div class="n">02</div><div class="t">바이블</div><div class="d">인물과 장소를 고정</div></div>
+      <div class="step"><div class="n">03</div><div class="t">한 줄 촬영</div><div class="d">화자 한 명씩 후보 생성</div></div>
+      <div class="step"><div class="n">04</div><div class="t">합격 검사</div><div class="d">소리·얼굴·움직임 확인</div></div>
+      <div class="step"><div class="n">05</div><div class="t">편집</div><div class="d">통과본 연결 + 자막</div></div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="eyebrow gold">01 · 이야기</div>
+    <h2>짧은 드라마는<br>다섯 칸이면 된다</h2>
+    <div class="flow">
+      <div class="step"><div class="n">01</div><div class="t">이상한 상황</div><div class="d">평소와 다른 한 가지</div></div>
+      <div class="step"><div class="n">02</div><div class="t">원인</div><div class="d">왜 그런지 단서</div></div>
+      <div class="step"><div class="n">03</div><div class="t">결과</div><div class="d">누구에게 무슨 일이 생기나</div></div>
+      <div class="step"><div class="n">04</div><div class="t">감정</div><div class="d">인물이 어떻게 반응하나</div></div>
+      <div class="step"><div class="n">05</div><div class="t">훅</div><div class="d">다음 장면의 정확한 질문</div></div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="eyebrow teal">예시 · 늦은 밤 편의점</div>
+    <h2>대사가 앞 대사를<br>밀어줘야 한다</h2>
+    <ul class="plain">
+      <li data-n="A1"><b>“왜 제 우산이 여기 있어요?”</b><span>이상한 상황</span></li>
+      <li data-n="B1"><b>“어제 두고 가셨잖아요.”</b><span>원인처럼 보이는 대답</span></li>
+      <li data-n="A2"><b>“저 오늘 처음 왔는데요.”</b><span>원인이 무너진다</span></li>
+      <li data-n="B2"><b>“그럼 어제 온 사람은 누구였죠?”</b><span>다음 장면이 필요한 훅</span></li>
+    </ul>
+    <div class="kicker">각 줄은 짧고, <span class="hi-t">왜 다음 사람이 말하는지</span> 분명해야 한다.</div>
+  </section>
+
+  <section class="slide">
+    <div class="eyebrow gold">02 · 인물 바이블</div>
+    <h2>매번 같은 사람으로<br>보이게 하는 약속</h2>
+    <div class="grid g2">
+      <div class="card teal"><div class="k">인물 A</div><p>가상의 성인 나이대, 얼굴 인상, 머리, 옷, 원하는 것, 상대를 보는 방향</p></div>
+      <div class="card clay"><div class="k">인물 B</div><p>가상의 성인 나이대, 얼굴 인상, 머리, 옷, 원하는 것, 상대를 보는 방향</p></div>
+    </div>
+    <div class="banner"><p class="big">다음 장면에서도 바뀌면 안 되는 말은<br><span class="hi">거의 똑같이 반복</span>한다.</p></div>
+  </section>
+
+  <section class="slide">
+    <div class="eyebrow teal">장소 바이블</div>
+    <h2>세계도 약속을 지켜야 한다</h2>
+    <div class="grid g3">
+      <div class="card"><div class="k">어디 · 언제</div><h3>장소와 시간</h3><p>늦은 밤 편의점, 비 오는 날</p></div>
+      <div class="card gold"><div class="k">빛 · 분위기</div><h3>보이는 느낌</h3><p>따뜻한 실내등, 젖은 유리창</p></div>
+      <div class="card clay"><div class="k">절대 금지</div><h3>나오면 안 되는 것</h3><p>읽을 수 있는 글자, 로고, 다른 사람</p></div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="eyebrow gold">03 · 한 줄 촬영</div>
+    <h2>한 화면에는<br><span class="hi-g">말하는 사람 한 명</span></h2>
+    <div class="grid g2">
+      <div class="card teal"><div class="k">좋은 단위</div><h3>A의 한 줄</h3><p>입이 보이는 A만 촬영. B는 화면 밖의 시선으로 느껴지게 한다.</p></div>
+      <div class="card clay"><div class="k">다음 촬영</div><h3>B의 한 줄</h3><p>이번에는 B의 입이 보이고, A가 있는 방향을 바라본다.</p></div>
+    </div>
+    <div class="kicker">두 사람이 동시에 말하면 <span class="hi">목소리와 입 모양</span>을 통제하기 훨씬 어렵다.</div>
+  </section>
+
+  <section class="slide">
+    <div class="eyebrow teal">프롬프트의 뼈대</div>
+    <h2>같은 인물 + 다른 연기</h2>
+    <div class="prompt"><span class="lbl">인물 고정</span>  <span class="val">성인 인물의 나이대·얼굴·머리·옷</span>
+<span class="lbl">장소 고정</span>  <span class="val">편의점·밤·조명·금지 요소</span>
+<span class="lbl">화면</span>      <span class="val">가슴 위 크기, 상대를 보는 시선, 입이 보임</span>
+<span class="lbl">연기</span>      <span class="val">우산을 내려다본 뒤 숨을 짧게 멈춘다</span>
+<span class="lbl">대사</span>      <span class="val">정확히: “왜 제 우산이 여기 있어요?”</span>
+<span class="lbl">소리</span>      <span class="val">자연스러운 서울말 한 명만, 음악·해설 없음</span></div>
+    <div class="kicker">“놀란 표정”보다 <span class="hi-t">눈을 내리고 숨을 멈춘다</span>처럼 연기할 행동을 준다.</div>
+  </section>
+
+  <section class="slide">
+    <div class="eyebrow gold">H3의 목소리</div>
+    <h2>영상 안에서 나온<br><span class="hi-g">원래 대사</span>를 쓴다</h2>
+    <div class="grid g2">
+      <div class="card teal"><div class="k">사용</div><h3>H3 네이티브 대사</h3><p>배우의 입 모양과 함께 생성된 실제 한국어 목소리</p></div>
+      <div class="card clay"><div class="k">사용하지 않음</div><h3>나중에 덮은 목소리</h3><p>외부 TTS나 내레이션으로 틀린 대사를 가리지 않는다.</p></div>
+    </div>
+    <div class="kicker">자막은 맞는 대사를 <span class="hi-t">도와주는 것</span>이지, 틀린 대사를 숨기는 것이 아니다.</div>
+  </section>
+
+  <section class="slide">
+    <div class="eyebrow">왜 후보가 필요한가</div>
+    <h2>첫 촬영이 바로<br>합격하지 않을 수 있다</h2>
+    <div class="grid g3">
+      <div class="card clay"><div class="k">대사</div><p>끝말이 잘리거나 다른 단어를 말한다.</p></div>
+      <div class="card gold"><div class="k">인물</div><p>중간에 얼굴이나 옷이 바뀐다.</p></div>
+      <div class="card teal"><div class="k">화면</div><p>입이 안 보이거나 글자·로고가 생긴다.</p></div>
+    </div>
+    <div class="banner"><p class="big">생성한 영상은 결과가 아니라<br><span class="hi">오디션 후보</span>다.</p></div>
+  </section>
+
+  <section class="slide">
+    <div class="eyebrow gold">04 · 소리 합격문</div>
+    <h2>귀로만 듣지 말고<br>대사를 다시 읽는다</h2>
+    <ul class="plain">
+      <li data-n="01"><b>원래 문장을 정확히 말했나?</b></li>
+      <li data-n="02"><b>마지막 음절까지 남아 있나?</b></li>
+      <li data-n="03"><b>두 번째 목소리나 해설이 섞이지 않았나?</b></li>
+      <li data-n="04"><b>음악이나 이상한 언어가 생기지 않았나?</b></li>
+      <li data-n="05"><b>보이는 입과 소리가 자연스럽게 맞나?</b></li>
+    </ul>
+  </section>
+
+  <section class="slide">
+    <div class="eyebrow teal">04 · 화면 합격문</div>
+    <h2>처음 · 가운데 · 끝을<br>모두 본다</h2>
+    <ul class="plain">
+      <li data-n="01"><b>같은 얼굴·머리·옷인가?</b></li>
+      <li data-n="02"><b>같은 장소와 조명인가?</b></li>
+      <li data-n="03"><b>얼굴과 입이 잘리지 않았나?</b></li>
+      <li data-n="04"><b>영상이 계속 자연스럽게 움직이나?</b></li>
+      <li data-n="05"><b>화면에 자막·글자가 구워지지 않았나?</b><span>H3가 멋대로 한국어 자막을 넣을 때가 있다 — 게다가 오타가 섞인다. 이건 편집으로 못 지우니 무조건 재촬영</span></li>
+    </ul>
+  </section>
+
+  <section class="slide">
+    <div class="eyebrow gold">재촬영 규칙</div>
+    <h2>실패한 줄만<br>다시 만든다</h2>
+    <div class="flow">
+      <div class="step"><div class="n">01</div><div class="t">실패 이유</div><div class="d">대사·얼굴·시선 중 무엇인가</div></div>
+      <div class="step"><div class="n">02</div><div class="t">새 후보</div><div class="d">다른 시도로 그 줄만 재생성</div></div>
+      <div class="step"><div class="n">03</div><div class="t">두 번 실패</div><div class="d">뜻은 유지하고 말을 쉽게</div></div>
+      <div class="step"><div class="n">04</div><div class="t">통과본 보관</div><div class="d">합격본은 덮어쓰지 않는다</div></div>
+    </div>
+    <div class="kicker">잘된 네 줄을 버리고 전체를 다시 만들지 않는다.</div>
+  </section>
+
+  <section class="slide">
+    <div class="eyebrow teal">05 · 편집</div>
+    <h2>통과한 움직이는 영상만<br>이어 붙인다</h2>
+    <ul class="plain">
+      <li data-n="01"><b>A와 B의 통과 테이크를 대사 순서로 연결</b></li>
+      <li data-n="02"><b>말끝이 잘리지 않게 실제 길이를 확인</b></li>
+      <li data-n="03"><b>확정된 말에 맞춰 자막 추가</b></li>
+      <li data-n="04"><b>완성본 전체 대사를 다시 확인</b></li>
+      <li data-n="05"><b>휴대폰에서 세로 영상으로 재생 확인</b></li>
+    </ul>
+    <div class="kicker">편집은 <span class="hi">아이패드 편집 앱(캡컷)</span>에서 — 세로 9:16이 기본인 곳에서 한다.<br>정지 화면 늘리기·가짜 카메라 이동·다른 목소리 덮기는 사용하지 않는다.</div>
+  </section>
+
+  <section class="slide">
+    <div class="eyebrow">촬영 거는 법</div>
+    <h2>컴퓨터에게 <span class="hi">한국어로</span> 시킨다</h2>
+    <p class="lead">Codex나 Claude Code에게 말하면 <b class="hi-t">dgx-media</b> 명령을 대신 쳐 준다.<br>우리는 <b class="hi-t">무엇을 찍을지</b>만 정확히 말한다.</p>
+    <div class="prompt"><span class="lbl">이렇게 시킨다</span>
+dgx-media 로 세로 영상 한 컷 만들어줘.
+크기 <span class="val">512x768</span>, 길이 <span class="val">6초</span>, 스텝 <span class="val">10</span>,
+저장은 <span class="val">generated-media/take-A1.mp4</span>
+
+프롬프트는 이걸 그대로 써: <span class="val">(인물 고정 → 장소 고정 → 화면 → 연기 → 대사 → 소리)</span></div>
+    <div class="kicker">키는 각자 것을 쓴다 — <span class="hi">누가 몇 컷을 뽑았는지</span> 그대로 남는다.</div>
+  </section>
+
+  <section class="slide">
+    <div class="eyebrow">촬영은 줄을 선다</div>
+    <h2>여덟 컷을 <span class="hi">한꺼번에</span> 건다</h2>
+    <p class="lead">AI 컴퓨터는 영상을 <b class="hi-t">동시에 여러 개 못 만든다.</b><br>대신 줄을 세워두면 <b class="hi-t">쉬지 않고</b> 만든다.</p>
+    <div class="grid g2">
+      <div class="card teal"><div class="k">한 줄에 후보 둘</div><h3>4줄 × 2 = 8컷</h3><p>대사가 확정되면 여덟 컷을 먼저 다 걸어둔다. 골라 쓸 후보를 미리 쌓는 것이다.</p></div>
+      <div class="card clay"><div class="k">컷당 약 2분 45초</div><h3>첫 컷 3분 · 여덟째 컷 22분</h3><p>그동안 컴퓨터는 한 번도 쉬지 않는다.</p></div>
+    </div>
+    <div class="kicker">한 컷 걸고 기다렸다 다음 컷을 걸면 — <span class="hi">우리가 검수하는 동안 컴퓨터가 논다.</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="eyebrow teal">컷이 도착하는 동안</div>
+    <h2>기다리는 게 아니라 <span class="hi-t">처리한다</span></h2>
+    <div class="grid g2">
+      <div class="card teal"><div class="k">01</div><h3>자막 원고를 미리 쓴다</h3><p>대사 네 줄은 이미 정해졌다. 지금 써두면 편집 15분이 산다.</p></div>
+      <div class="card clay"><div class="k">02</div><h3>‘쉬운 말’ B안을 써둔다</h3><p>두 번 떨어지면 쓸 버전. 뜻은 그대로, 말만 쉽게.</p></div>
+      <div class="card gold"><div class="k">03</div><h3>채점을 나눠 맡는다</h3><p>소리 합격문 둘, 화면 합격문 둘. 같은 걸 넷이 보면 중복이다.</p></div>
+      <div class="card"><div class="k">04</div><h3>통과 이유를 한 줄 적는다</h3><p>컷마다 적어두면 마지막 시사회가 저절로 준비된다.</p></div>
+    </div>
+    <div class="kicker">2분 45초마다 컷이 하나씩 도착한다 — <span class="hi">멍때릴 틈이 없다.</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="eyebrow gold">오늘의 자리</div>
+    <h2>촬영석 둘, <span class="hi-g">모니터</span> 둘</h2>
+    <div class="grid g2">
+      <div class="card gold"><div class="k">컴퓨터 2대 · 촬영석</div><h3>자기 줄은 자기가 친다</h3><p>내 줄을 걸 차례엔 그 줄의 주인이 직접 키보드를 잡는다. 남이 대신 걸어주지 않는다.</p></div>
+      <div class="card teal"><div class="k">아이패드 2대 · 모니터</div><h3>세로로, 소리 켜고 본다</h3><p>나온 컷을 공유 폴더로 받아 바로 재생한다. 진짜 보게 될 화면에서 봐야 검수가 된다.</p></div>
+    </div>
+    <div class="kicker">컴퓨터 화면은 가로에 작다 — <span class="hi">세로 드라마는 세로로 봐야 안다.</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="eyebrow gold">우리 팀 역할</div>
+    <h2>모두가 감독이다</h2>
+    <div class="grid g3">
+      <div class="card teal"><div class="k">작가</div><h3>왜 다음 말을 하지?</h3><p>상황, 원인, 결과, 훅이 이어지는지 확인</p></div>
+      <div class="card gold"><div class="k">감독</div><h3>어떻게 보이고 행동하지?</h3><p>시선, 표정 대신 작은 행동, 화면 크기 결정</p></div>
+      <div class="card clay"><div class="k">검수자</div><h3>정말 합격인가?</h3><p>대사와 화면 체크리스트로 통과 여부 판단</p></div>
+    </div>
   </section>
 
   <section class="slide">
     <div class="eyebrow">2시간 진행표</div>
-    <h2>쓰는 데 10분,<br><span class="hi">읽는 데 나머지</span></h2>
+    <h2>짧게 정하고<br>검수에 시간을 쓴다</h2>
     <div class="timeline">
-      <div class="slot"><div class="time">0:00–0:15</div><h3>왜 읽나</h3><p>읽기 4동작을 익힌다.</p></div>
-      <div class="slot"><div class="time">0:15–0:25</div><h3>AI에게 점수판 시키기</h3><p>읽을 수 있는 코드로 달라고 요구한다.</p></div>
-      <div class="slot"><div class="time">0:25–0:55</div><h3>변수 읽기</h3><p>값 추적표 · = 의 뜻 · 고장 내기 1.</p></div>
-      <div class="slot"><div class="time">0:55–1:20</div><h3>문자열 읽기</h3><p>따옴표 실험 · 고장 내기 2 · 에러 거슬러 올라가기.</p></div>
-      <div class="slot"><div class="time">1:20–1:40</div><h3>연산 읽기</h3><p>데미지 계산기 · 괄호 지워보기 · 나머지 %.</p></div>
-      <div class="slot"><div class="time">1:40–1:55</div><h3>내가 설명하고 채점받기</h3><p>AI는 틀린 곳만 짚는다.</p></div>
-      <div class="slot"><div class="time">1:55–2:00</div><h3>내 게임에서 찾기</h3><p>변수 5개 · 문자열 3개 · 계산 1줄.</p></div>
+      <div class="slot"><div class="time">0:00–0:15</div><h3>이야기 카드</h3><p>상황·반전·훅을 정한다.</p></div>
+      <div class="slot"><div class="time">0:15–0:30</div><h3>바이블</h3><p>인물·장소·금지를 고정한다.</p></div>
+      <div class="slot"><div class="time">0:30–0:45</div><h3>대사 4줄</h3><p>각자 한 줄씩. 한 줄에 한 생각만.</p></div>
+      <div class="slot"><div class="time">0:45–1:25</div><h3>H3 촬영</h3><p>여덟 컷을 한꺼번에 걸어둔다. 컷당 약 2분 45초.</p></div>
+      <div class="slot"><div class="time">1:25–1:40</div><h3>검수·재촬영</h3><p>실패한 줄만 다시 만든다.</p></div>
+      <div class="slot"><div class="time">1:40–1:55</div><h3>편집·자막</h3><p>아이패드에서 통과본을 세로로 연결한다.</p></div>
+      <div class="slot"><div class="time">1:55–2:00</div><h3>시사회</h3><p>좋았던 한 컷과 고칠 한 컷.</p></div>
     </div>
+  </section>
+
+  <section class="slide">
+    <div class="eyebrow gold">안전 약속</div>
+    <h2>가상의 성인 인물로<br>우리 이야기를 만든다</h2>
+    <div class="grid g2">
+      <div class="card teal"><div class="k">한다</div><p>직접 만든 가상 인물·가상 상표·가상 장소, 팀이 쓴 대사 사용</p></div>
+      <div class="card clay"><div class="k">하지 않는다</div><p>친구나 유명인의 얼굴 흉내, 개인정보, 실제 학교·전화번호·로고 노출</p></div>
+    </div>
+    <div class="kicker">공개하기 전에는 <span class="hi">모두가 보여도 괜찮은 내용인지</span> 다시 확인한다.</div>
+  </section>
+
+  <section class="slide">
+    <div class="eyebrow teal">오늘의 시작 카드</div>
+    <h2>네 줄을 채우면<br>촬영을 시작할 수 있다</h2>
+    <div class="prompt"><span class="lbl">이상한 상황</span>  <span class="val">평소와 다른 한 가지</span>
+<span class="lbl">구체적 결과</span>  <span class="val">누구에게 무슨 일이 생기는가</span>
+<span class="lbl">인물의 선택</span>  <span class="val">그 사람은 무엇을 하려 하는가</span>
+<span class="lbl">마지막 질문</span>  <span class="val">다음 장면에서 꼭 답해야 하는 것</span></div>
   </section>
 
   <section class="slide">
     <div class="eyebrow gold">한 줄로 정리</div>
-    <div class="banner"><p class="big">코드를 못 읽으면<br>AI에게 <span class="hi">“그냥 다시 만들어줘”</span>밖에 말할 수 없다.</p></div>
-    <p class="lead" style="margin-top:24px">읽을 줄 알면 <b class="hi-t">“47번째 줄만 이렇게 바꿔줘”</b>라고 말할 수 있다.<br>그게 시키는 사람과 끌려가는 사람의 차이다.</p>
+    <div class="banner"><p class="big">AI에게 드라마를 맡기는 게 아니라,<br>우리가 <span class="hi">AI 배우를 감독</span>한다.</p></div>
+    <p class="lead" style="margin-top:24px">좋은 작품은 생성 횟수가 아니라<br><b class="hi-t">이야기 약속을 지킨 통과본</b>으로 만든다.</p>
   </section>
 
   <section class="slide">
     <div class="eyebrow teal">나가기 전에</div>
-    <h2>오늘 본 에러를<br>하나 말해보자</h2>
+    <h2>우리 작품의<br>합격 장면은 무엇이었나?</h2>
     <div class="grid g2">
-      <div class="card teal"><div class="k">에러 하나</div><h3>뭐라고 쓰여 있었나</h3><p>그리고 진짜 원인은 어디였나. 같은 줄이었나?</p></div>
-      <div class="card clay"><div class="k">놀란 것 하나</div><h3>예측이 틀린 곳</h3><p>“3” * 4 였나, 괄호였나. 틀린 자리가 배운 자리다.</p></div>
+      <div class="card teal"><div class="k">가장 잘된 한 컷</div><h3>왜 통과시켰는지</h3><p>대사·연기·연속성 중 하나를 근거로 말한다.</p></div>
+      <div class="card clay"><div class="k">다음에 고칠 한 컷</div><h3>어떤 지시를 바꿀지</h3><p>“더 잘” 말고 바꿀 행동 한 가지를 적는다.</p></div>
     </div>
-    <div class="kicker">혼자 더 파볼 것 — 내 게임 코드에서 <span class="hi-g">가장 긴 줄</span>을 찾아 한국어로 옮겨보기. 안 되면 2부까지 들고 오기.</div>
+    <div class="kicker">혼자 더 파볼 것 — 좋아하는 짧은 영상 하나를 <span class="hi-g">몇 컷으로 찍었는지</span> 세어보기. 궁금할 때만.</div>
   </section>
+
 </div>
 <script>
   const slides=Array.from(document.querySelectorAll('.slide'));const bar=document.getElementById('bar'),count=document.getElementById('count');let i=0;const pad=n=>String(n).padStart(2,'0');function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.classList.toggle('active',k===i));bar.style.width=((i+1)/slides.length*100)+'%';count.textContent=pad(i+1)+' / '+pad(slides.length)}

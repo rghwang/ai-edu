@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>W20 · 세로 드라마 만들기</title>
+<title>W21 · AI 안경 체험</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;600;700;800&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -21,296 +21,73 @@
   @media(max-width:780px){.g3,.g2,.timeline{grid-template-columns:1fr}.flow{flex-direction:column}.slide{overflow-y:auto;padding-bottom:70px}}
   @media(max-height:520px) and (orientation:landscape){.slide{padding:22px 60px 38px}.eyebrow{margin-bottom:10px}h1{font-size:40px}h2{font-size:30px;margin-bottom:8px}h3{font-size:17px}.lead{font-size:15px;line-height:1.45}.rule{margin:14px 0}.grid,.flow,.timeline{margin-top:12px}.card,.step,.slot{padding:10px}.card p,.step .d,.slot p{margin-top:5px}.banner{margin-top:12px;padding:15px}.prompt{margin-top:10px;padding:12px;font-size:12px;line-height:1.5}ul.plain{margin-top:8px}ul.plain li{padding-top:6px;padding-bottom:6px;line-height:1.35}ul.plain li::before{top:8px}.kicker{margin-top:9px}}
   @media(prefers-reduced-motion:reduce){.slide.active{animation:none}.bar{transition:none}}
+  .slide{padding:clamp(56px,6vw,110px) 7vw;overflow:auto;justify-content:safe center;word-break:keep-all}
+  .card p,.kicker{font-size:clamp(17px,1.6vw,24px)}.card{min-width:0}.card p{line-height:1.5}
+  a,button,summary{color:var(--teal);cursor:pointer}button,summary{font:inherit;font-weight:700;background:var(--card);padding:10px 16px;border:1px solid var(--teal);border-radius:12px}
+  details{margin-top:18px;font-size:clamp(16px,1.6vw,22px)}details p{padding:10px 0;line-height:1.5}
+  .tools{position:fixed;bottom:12px;left:5%;z-index:55;display:flex;gap:6px;font-size:14px}.tools button{padding:7px 13px}.hint{display:none}
+  .hero h1{font-size:clamp(32px,4.65vw,74px)}.hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:3vw}.hero svg{width:100%}h1{line-height:1.23}
+  .slide>*{flex-shrink:0}.lead{max-width:60ch}.card a{display:inline-block;padding:6px 0}
+  @media(max-width:780px){.hero{grid-template-columns:1fr}.hero svg{max-height:30vh}.slide{padding:60px 6vw 82px}.grid{margin-top:8px}.tools{bottom:6px}.count{background:var(--paper)}}
 </style>
 </head>
 <body>
 <a class="home" href="index.html">현황판 ↗</a><div class="bar" id="bar"></div><div class="count" id="count"></div><div class="hint">← → 또는 클릭</div>
 <div class="deck" id="deck">
 
-  <section class="slide active">
-    <div class="eyebrow">W20 · AI 영상 제작</div>
-    <h1>세로 드라마<br><span class="hi">만들기</span></h1>
-    <div class="rule"></div>
-    <p class="lead">MiniMax H3와 외부 AI 컴퓨터(DGX Spark)로<br><b class="hi-t">한국어 대사가 있는 30~45초 드라마</b>를 한 팀이 함께 만든다.</p>
-  </section>
-
-  <section class="slide">
-    <div class="eyebrow gold">오늘의 결과물</div>
-    <h2>한 팀 · 한 작품 ·<br><span class="hi-g">세로 9:16</span></h2>
-    <div class="grid g3">
-      <div class="card"><div class="k">길이</div><h3>30~45초</h3><p>짧지만 상황과 반전이 보인다.</p></div>
-      <div class="card teal"><div class="k">대사</div><h3>한국어 4줄</h3><p>한 사람이 한 줄씩 맡는다. 한 테이크엔 한 사람의 한 줄만.</p></div>
-      <div class="card clay"><div class="k">마지막</div><h3>다음이 궁금한 훅</h3><p>“그래서 어떻게 됐지?”가 남는다.</p></div>
-    </div>
-  </section>
-
-  <section class="slide">
-    <div class="eyebrow teal">먼저 바꿀 생각</div>
-    <h2>AI 영상은 완성품이 아니라<br><span class="hi-t">촬영한 재료</span>다</h2>
-    <div class="grid g2">
-      <div class="card clay"><div class="k">한 번에 부탁</div><h3>“드라마 하나 만들어줘”</h3><p>얼굴, 옷, 장소, 대사와 입 모양이 중간에 바뀌기 쉽다.</p></div>
-      <div class="card teal"><div class="k">우리 방식</div><h3>한 줄씩 촬영하고 검사</h3><p>통과한 움직이는 영상만 골라 마지막에 이어 붙인다.</p></div>
-    </div>
-    <div class="kicker">영상 AI는 <span class="hi">감독 없이 혼자 완성하는 기계</span>가 아니다.</div>
-  </section>
-
-  <section class="slide">
-    <div class="eyebrow">전체 지도</div>
-    <h2>드라마 제작 · 5단계</h2>
-    <div class="flow">
-      <div class="step"><div class="n">01</div><div class="t">이야기</div><div class="d">상황·반전·마지막 훅</div></div>
-      <div class="step"><div class="n">02</div><div class="t">바이블</div><div class="d">인물과 장소를 고정</div></div>
-      <div class="step"><div class="n">03</div><div class="t">한 줄 촬영</div><div class="d">화자 한 명씩 후보 생성</div></div>
-      <div class="step"><div class="n">04</div><div class="t">합격 검사</div><div class="d">소리·얼굴·움직임 확인</div></div>
-      <div class="step"><div class="n">05</div><div class="t">편집</div><div class="d">통과본 연결 + 자막</div></div>
-    </div>
-  </section>
-
-  <section class="slide">
-    <div class="eyebrow gold">01 · 이야기</div>
-    <h2>짧은 드라마는<br>다섯 칸이면 된다</h2>
-    <div class="flow">
-      <div class="step"><div class="n">01</div><div class="t">이상한 상황</div><div class="d">평소와 다른 한 가지</div></div>
-      <div class="step"><div class="n">02</div><div class="t">원인</div><div class="d">왜 그런지 단서</div></div>
-      <div class="step"><div class="n">03</div><div class="t">결과</div><div class="d">누구에게 무슨 일이 생기나</div></div>
-      <div class="step"><div class="n">04</div><div class="t">감정</div><div class="d">인물이 어떻게 반응하나</div></div>
-      <div class="step"><div class="n">05</div><div class="t">훅</div><div class="d">다음 장면의 정확한 질문</div></div>
-    </div>
-  </section>
-
-  <section class="slide">
-    <div class="eyebrow teal">예시 · 늦은 밤 편의점</div>
-    <h2>대사가 앞 대사를<br>밀어줘야 한다</h2>
-    <ul class="plain">
-      <li data-n="A1"><b>“왜 제 우산이 여기 있어요?”</b><span>이상한 상황</span></li>
-      <li data-n="B1"><b>“어제 두고 가셨잖아요.”</b><span>원인처럼 보이는 대답</span></li>
-      <li data-n="A2"><b>“저 오늘 처음 왔는데요.”</b><span>원인이 무너진다</span></li>
-      <li data-n="B2"><b>“그럼 어제 온 사람은 누구였죠?”</b><span>다음 장면이 필요한 훅</span></li>
-    </ul>
-    <div class="kicker">각 줄은 짧고, <span class="hi-t">왜 다음 사람이 말하는지</span> 분명해야 한다.</div>
-  </section>
-
-  <section class="slide">
-    <div class="eyebrow gold">02 · 인물 바이블</div>
-    <h2>매번 같은 사람으로<br>보이게 하는 약속</h2>
-    <div class="grid g2">
-      <div class="card teal"><div class="k">인물 A</div><p>가상의 성인 나이대, 얼굴 인상, 머리, 옷, 원하는 것, 상대를 보는 방향</p></div>
-      <div class="card clay"><div class="k">인물 B</div><p>가상의 성인 나이대, 얼굴 인상, 머리, 옷, 원하는 것, 상대를 보는 방향</p></div>
-    </div>
-    <div class="banner"><p class="big">다음 장면에서도 바뀌면 안 되는 말은<br><span class="hi">거의 똑같이 반복</span>한다.</p></div>
-  </section>
-
-  <section class="slide">
-    <div class="eyebrow teal">장소 바이블</div>
-    <h2>세계도 약속을 지켜야 한다</h2>
-    <div class="grid g3">
-      <div class="card"><div class="k">어디 · 언제</div><h3>장소와 시간</h3><p>늦은 밤 편의점, 비 오는 날</p></div>
-      <div class="card gold"><div class="k">빛 · 분위기</div><h3>보이는 느낌</h3><p>따뜻한 실내등, 젖은 유리창</p></div>
-      <div class="card clay"><div class="k">절대 금지</div><h3>나오면 안 되는 것</h3><p>읽을 수 있는 글자, 로고, 다른 사람</p></div>
-    </div>
-  </section>
-
-  <section class="slide">
-    <div class="eyebrow gold">03 · 한 줄 촬영</div>
-    <h2>한 화면에는<br><span class="hi-g">말하는 사람 한 명</span></h2>
-    <div class="grid g2">
-      <div class="card teal"><div class="k">좋은 단위</div><h3>A의 한 줄</h3><p>입이 보이는 A만 촬영. B는 화면 밖의 시선으로 느껴지게 한다.</p></div>
-      <div class="card clay"><div class="k">다음 촬영</div><h3>B의 한 줄</h3><p>이번에는 B의 입이 보이고, A가 있는 방향을 바라본다.</p></div>
-    </div>
-    <div class="kicker">두 사람이 동시에 말하면 <span class="hi">목소리와 입 모양</span>을 통제하기 훨씬 어렵다.</div>
-  </section>
-
-  <section class="slide">
-    <div class="eyebrow teal">프롬프트의 뼈대</div>
-    <h2>같은 인물 + 다른 연기</h2>
-    <div class="prompt"><span class="lbl">인물 고정</span>  <span class="val">성인 인물의 나이대·얼굴·머리·옷</span>
-<span class="lbl">장소 고정</span>  <span class="val">편의점·밤·조명·금지 요소</span>
-<span class="lbl">화면</span>      <span class="val">가슴 위 크기, 상대를 보는 시선, 입이 보임</span>
-<span class="lbl">연기</span>      <span class="val">우산을 내려다본 뒤 숨을 짧게 멈춘다</span>
-<span class="lbl">대사</span>      <span class="val">정확히: “왜 제 우산이 여기 있어요?”</span>
-<span class="lbl">소리</span>      <span class="val">자연스러운 서울말 한 명만, 음악·해설 없음</span></div>
-    <div class="kicker">“놀란 표정”보다 <span class="hi-t">눈을 내리고 숨을 멈춘다</span>처럼 연기할 행동을 준다.</div>
-  </section>
-
-  <section class="slide">
-    <div class="eyebrow gold">H3의 목소리</div>
-    <h2>영상 안에서 나온<br><span class="hi-g">원래 대사</span>를 쓴다</h2>
-    <div class="grid g2">
-      <div class="card teal"><div class="k">사용</div><h3>H3 네이티브 대사</h3><p>배우의 입 모양과 함께 생성된 실제 한국어 목소리</p></div>
-      <div class="card clay"><div class="k">사용하지 않음</div><h3>나중에 덮은 목소리</h3><p>외부 TTS나 내레이션으로 틀린 대사를 가리지 않는다.</p></div>
-    </div>
-    <div class="kicker">자막은 맞는 대사를 <span class="hi-t">도와주는 것</span>이지, 틀린 대사를 숨기는 것이 아니다.</div>
-  </section>
-
-  <section class="slide">
-    <div class="eyebrow">왜 후보가 필요한가</div>
-    <h2>첫 촬영이 바로<br>합격하지 않을 수 있다</h2>
-    <div class="grid g3">
-      <div class="card clay"><div class="k">대사</div><p>끝말이 잘리거나 다른 단어를 말한다.</p></div>
-      <div class="card gold"><div class="k">인물</div><p>중간에 얼굴이나 옷이 바뀐다.</p></div>
-      <div class="card teal"><div class="k">화면</div><p>입이 안 보이거나 글자·로고가 생긴다.</p></div>
-    </div>
-    <div class="banner"><p class="big">생성한 영상은 결과가 아니라<br><span class="hi">오디션 후보</span>다.</p></div>
-  </section>
-
-  <section class="slide">
-    <div class="eyebrow gold">04 · 소리 합격문</div>
-    <h2>귀로만 듣지 말고<br>대사를 다시 읽는다</h2>
-    <ul class="plain">
-      <li data-n="01"><b>원래 문장을 정확히 말했나?</b></li>
-      <li data-n="02"><b>마지막 음절까지 남아 있나?</b></li>
-      <li data-n="03"><b>두 번째 목소리나 해설이 섞이지 않았나?</b></li>
-      <li data-n="04"><b>음악이나 이상한 언어가 생기지 않았나?</b></li>
-      <li data-n="05"><b>보이는 입과 소리가 자연스럽게 맞나?</b></li>
-    </ul>
-  </section>
-
-  <section class="slide">
-    <div class="eyebrow teal">04 · 화면 합격문</div>
-    <h2>처음 · 가운데 · 끝을<br>모두 본다</h2>
-    <ul class="plain">
-      <li data-n="01"><b>같은 얼굴·머리·옷인가?</b></li>
-      <li data-n="02"><b>같은 장소와 조명인가?</b></li>
-      <li data-n="03"><b>얼굴과 입이 잘리지 않았나?</b></li>
-      <li data-n="04"><b>영상이 계속 자연스럽게 움직이나?</b></li>
-      <li data-n="05"><b>화면에 자막·글자가 구워지지 않았나?</b><span>H3가 멋대로 한국어 자막을 넣을 때가 있다 — 게다가 오타가 섞인다. 이건 편집으로 못 지우니 무조건 재촬영</span></li>
-    </ul>
-  </section>
-
-  <section class="slide">
-    <div class="eyebrow gold">재촬영 규칙</div>
-    <h2>실패한 줄만<br>다시 만든다</h2>
-    <div class="flow">
-      <div class="step"><div class="n">01</div><div class="t">실패 이유</div><div class="d">대사·얼굴·시선 중 무엇인가</div></div>
-      <div class="step"><div class="n">02</div><div class="t">새 후보</div><div class="d">다른 시도로 그 줄만 재생성</div></div>
-      <div class="step"><div class="n">03</div><div class="t">두 번 실패</div><div class="d">뜻은 유지하고 말을 쉽게</div></div>
-      <div class="step"><div class="n">04</div><div class="t">통과본 보관</div><div class="d">합격본은 덮어쓰지 않는다</div></div>
-    </div>
-    <div class="kicker">잘된 네 줄을 버리고 전체를 다시 만들지 않는다.</div>
-  </section>
-
-  <section class="slide">
-    <div class="eyebrow teal">05 · 편집</div>
-    <h2>통과한 움직이는 영상만<br>이어 붙인다</h2>
-    <ul class="plain">
-      <li data-n="01"><b>A와 B의 통과 테이크를 대사 순서로 연결</b></li>
-      <li data-n="02"><b>말끝이 잘리지 않게 실제 길이를 확인</b></li>
-      <li data-n="03"><b>확정된 말에 맞춰 자막 추가</b></li>
-      <li data-n="04"><b>완성본 전체 대사를 다시 확인</b></li>
-      <li data-n="05"><b>휴대폰에서 세로 영상으로 재생 확인</b></li>
-    </ul>
-    <div class="kicker">편집은 <span class="hi">아이패드 편집 앱(캡컷)</span>에서 — 세로 9:16이 기본인 곳에서 한다.<br>정지 화면 늘리기·가짜 카메라 이동·다른 목소리 덮기는 사용하지 않는다.</div>
-  </section>
-
-  <section class="slide">
-    <div class="eyebrow">촬영 거는 법</div>
-    <h2>컴퓨터에게 <span class="hi">한국어로</span> 시킨다</h2>
-    <p class="lead">Codex나 Claude Code에게 말하면 <b class="hi-t">dgx-media</b> 명령을 대신 쳐 준다.<br>우리는 <b class="hi-t">무엇을 찍을지</b>만 정확히 말한다.</p>
-    <div class="prompt"><span class="lbl">이렇게 시킨다</span>
-dgx-media 로 세로 영상 한 컷 만들어줘.
-크기 <span class="val">512x768</span>, 길이 <span class="val">6초</span>, 스텝 <span class="val">10</span>,
-저장은 <span class="val">generated-media/take-A1.mp4</span>
-
-프롬프트는 이걸 그대로 써: <span class="val">(인물 고정 → 장소 고정 → 화면 → 연기 → 대사 → 소리)</span></div>
-    <div class="kicker">키는 각자 것을 쓴다 — <span class="hi">누가 몇 컷을 뽑았는지</span> 그대로 남는다.</div>
-  </section>
-
-  <section class="slide">
-    <div class="eyebrow">촬영은 줄을 선다</div>
-    <h2>여덟 컷을 <span class="hi">한꺼번에</span> 건다</h2>
-    <p class="lead">AI 컴퓨터는 영상을 <b class="hi-t">동시에 여러 개 못 만든다.</b><br>대신 줄을 세워두면 <b class="hi-t">쉬지 않고</b> 만든다.</p>
-    <div class="grid g2">
-      <div class="card teal"><div class="k">한 줄에 후보 둘</div><h3>4줄 × 2 = 8컷</h3><p>대사가 확정되면 여덟 컷을 먼저 다 걸어둔다. 골라 쓸 후보를 미리 쌓는 것이다.</p></div>
-      <div class="card clay"><div class="k">컷당 약 2분 45초</div><h3>첫 컷 3분 · 여덟째 컷 22분</h3><p>그동안 컴퓨터는 한 번도 쉬지 않는다.</p></div>
-    </div>
-    <div class="kicker">한 컷 걸고 기다렸다 다음 컷을 걸면 — <span class="hi">우리가 검수하는 동안 컴퓨터가 논다.</span></div>
-  </section>
-
-  <section class="slide">
-    <div class="eyebrow teal">컷이 도착하는 동안</div>
-    <h2>기다리는 게 아니라 <span class="hi-t">처리한다</span></h2>
-    <div class="grid g2">
-      <div class="card teal"><div class="k">01</div><h3>자막 원고를 미리 쓴다</h3><p>대사 네 줄은 이미 정해졌다. 지금 써두면 편집 15분이 산다.</p></div>
-      <div class="card clay"><div class="k">02</div><h3>‘쉬운 말’ B안을 써둔다</h3><p>두 번 떨어지면 쓸 버전. 뜻은 그대로, 말만 쉽게.</p></div>
-      <div class="card gold"><div class="k">03</div><h3>채점을 나눠 맡는다</h3><p>소리 합격문 둘, 화면 합격문 둘. 같은 걸 넷이 보면 중복이다.</p></div>
-      <div class="card"><div class="k">04</div><h3>통과 이유를 한 줄 적는다</h3><p>컷마다 적어두면 마지막 시사회가 저절로 준비된다.</p></div>
-    </div>
-    <div class="kicker">2분 45초마다 컷이 하나씩 도착한다 — <span class="hi">멍때릴 틈이 없다.</span></div>
-  </section>
-
-  <section class="slide">
-    <div class="eyebrow gold">오늘의 자리</div>
-    <h2>촬영석 둘, <span class="hi-g">모니터</span> 둘</h2>
-    <div class="grid g2">
-      <div class="card gold"><div class="k">컴퓨터 2대 · 촬영석</div><h3>자기 줄은 자기가 친다</h3><p>내 줄을 걸 차례엔 그 줄의 주인이 직접 키보드를 잡는다. 남이 대신 걸어주지 않는다.</p></div>
-      <div class="card teal"><div class="k">아이패드 2대 · 모니터</div><h3>세로로, 소리 켜고 본다</h3><p>나온 컷을 공유 폴더로 받아 바로 재생한다. 진짜 보게 될 화면에서 봐야 검수가 된다.</p></div>
-    </div>
-    <div class="kicker">컴퓨터 화면은 가로에 작다 — <span class="hi">세로 드라마는 세로로 봐야 안다.</span></div>
-  </section>
-
-  <section class="slide">
-    <div class="eyebrow gold">우리 팀 역할</div>
-    <h2>모두가 감독이다</h2>
-    <div class="grid g3">
-      <div class="card teal"><div class="k">작가</div><h3>왜 다음 말을 하지?</h3><p>상황, 원인, 결과, 훅이 이어지는지 확인</p></div>
-      <div class="card gold"><div class="k">감독</div><h3>어떻게 보이고 행동하지?</h3><p>시선, 표정 대신 작은 행동, 화면 크기 결정</p></div>
-      <div class="card clay"><div class="k">검수자</div><h3>정말 합격인가?</h3><p>대사와 화면 체크리스트로 통과 여부 판단</p></div>
-    </div>
-  </section>
-
-  <section class="slide">
-    <div class="eyebrow">2시간 진행표</div>
-    <h2>짧게 정하고<br>검수에 시간을 쓴다</h2>
-    <div class="timeline">
-      <div class="slot"><div class="time">0:00–0:15</div><h3>이야기 카드</h3><p>상황·반전·훅을 정한다.</p></div>
-      <div class="slot"><div class="time">0:15–0:30</div><h3>바이블</h3><p>인물·장소·금지를 고정한다.</p></div>
-      <div class="slot"><div class="time">0:30–0:45</div><h3>대사 4줄</h3><p>각자 한 줄씩. 한 줄에 한 생각만.</p></div>
-      <div class="slot"><div class="time">0:45–1:25</div><h3>H3 촬영</h3><p>여덟 컷을 한꺼번에 걸어둔다. 컷당 약 2분 45초.</p></div>
-      <div class="slot"><div class="time">1:25–1:40</div><h3>검수·재촬영</h3><p>실패한 줄만 다시 만든다.</p></div>
-      <div class="slot"><div class="time">1:40–1:55</div><h3>편집·자막</h3><p>아이패드에서 통과본을 세로로 연결한다.</p></div>
-      <div class="slot"><div class="time">1:55–2:00</div><h3>시사회</h3><p>좋았던 한 컷과 고칠 한 컷.</p></div>
-    </div>
-  </section>
-
-  <section class="slide">
-    <div class="eyebrow gold">안전 약속</div>
-    <h2>가상의 성인 인물로<br>우리 이야기를 만든다</h2>
-    <div class="grid g2">
-      <div class="card teal"><div class="k">한다</div><p>직접 만든 가상 인물·가상 상표·가상 장소, 팀이 쓴 대사 사용</p></div>
-      <div class="card clay"><div class="k">하지 않는다</div><p>친구나 유명인의 얼굴 흉내, 개인정보, 실제 학교·전화번호·로고 노출</p></div>
-    </div>
-    <div class="kicker">공개하기 전에는 <span class="hi">모두가 보여도 괜찮은 내용인지</span> 다시 확인한다.</div>
-  </section>
-
-  <section class="slide">
-    <div class="eyebrow teal">오늘의 시작 카드</div>
-    <h2>네 줄을 채우면<br>촬영을 시작할 수 있다</h2>
-    <div class="prompt"><span class="lbl">이상한 상황</span>  <span class="val">평소와 다른 한 가지</span>
-<span class="lbl">구체적 결과</span>  <span class="val">누구에게 무슨 일이 생기는가</span>
-<span class="lbl">인물의 선택</span>  <span class="val">그 사람은 무엇을 하려 하는가</span>
-<span class="lbl">마지막 질문</span>  <span class="val">다음 장면에서 꼭 답해야 하는 것</span></div>
-  </section>
-
-  <section class="slide">
-    <div class="eyebrow gold">한 줄로 정리</div>
-    <div class="banner"><p class="big">AI에게 드라마를 맡기는 게 아니라,<br>우리가 <span class="hi">AI 배우를 감독</span>한다.</p></div>
-    <p class="lead" style="margin-top:24px">좋은 작품은 생성 횟수가 아니라<br><b class="hi-t">이야기 약속을 지킨 통과본</b>으로 만든다.</p>
-  </section>
-
-  <section class="slide">
-    <div class="eyebrow teal">나가기 전에</div>
-    <h2>우리 작품의<br>합격 장면은 무엇이었나?</h2>
-    <div class="grid g2">
-      <div class="card teal"><div class="k">가장 잘된 한 컷</div><h3>왜 통과시켰는지</h3><p>대사·연기·연속성 중 하나를 근거로 말한다.</p></div>
-      <div class="card clay"><div class="k">다음에 고칠 한 컷</div><h3>어떤 지시를 바꿀지</h3><p>“더 잘” 말고 바꿀 행동 한 가지를 적는다.</p></div>
-    </div>
-    <div class="kicker">혼자 더 파볼 것 — 좋아하는 짧은 영상 하나를 <span class="hi-g">몇 컷으로 찍었는지</span> 세어보기. 궁금할 때만.</div>
-  </section>
-
-</div>
+  <section class="slide"><div class="hero"><div><div class="eyebrow">W21　·　Meta Glasses</div><h1>AI 안경을 쓰고<br><span class="hi">시험을 본다면?</span></h1><div class="rule"></div><p class="lead">안경이 내 눈앞의 문제를 보고 답을 말해 준다. 그 점수는 누구의 실력일까?</p></div><svg viewBox="0 0 600 410" role="img" aria-label="뿔테 안경 앞면의 카메라와 촬영 표시등, 안경다리의 스피커 위치를 표시한 개념도">
+<circle cx="310" cy="209" r="186" fill="#e3e8de"/>
+<g stroke="#23201a" stroke-width="22" fill="none" stroke-linecap="round"><path d="M48 178L372 98Q460 76 492 137M552 178L228 98Q140 76 108 137"/></g>
+<g fill="#b8d2c9" fill-opacity=".92" stroke="#23201a" stroke-width="18"><path id="lens" d="M40 176Q135 148 272 181Q269 317 167 314Q56 321 40 176Z"/><use href="#lens" transform="translate(600 0) scale(-1 1)"/></g>
+<path d="M268 202Q300 180 332 202" stroke="#23201a" stroke-width="20" fill="none"/>
+<circle cx="51" cy="181" r="18" fill="#23201a"/><circle cx="51" cy="181" r="10" fill="#44685e" stroke="white" stroke-width="3"/><circle cx="548" cy="181" r="9" fill="#fff4c4"/>
+<path d="M51 157V80H114M548 201V358H480M380 97V38H325" fill="none" stroke="#bd5a32" stroke-width="3"/>
+<g fill="#9c4622" font-size="23" font-weight="700"><text x="124" y="86">카메라</text><text x="389" y="365">표시등</text><text x="247" y="46">스피커</text></g></svg></div></section>
+<section class="slide"><div class="eyebrow">첫 투표 · 손가락으로 선택</div><h2>안경을 어디까지 허용할까?</h2><div class="grid g3"><div class="card teal"><div class="k">01</div><h3>① 시력 교정</h3><p>칠판이 흐려서 글씨가 잘 보이게 한다.</p></div><div class="card gold"><div class="k">02</div><h3>② 읽어 주기</h3><p>영어 문제를 한국어로 바꿔 읽어 준다.</p></div><div class="card clay"><div class="k">03</div><h3>③ 풀이 제안</h3><p>수학 문제를 보고 첫 번째 식을 알려 준다.</p></div></div><div class="kicker">허용할 마지막 번호를 적자. 수업이 끝날 때 다시 투표한다.</div></section>
+<section class="slide"><div class="eyebrow">종류 · 정보가 어디에 보일까?</div><h2>똑같이 생겨도 눈앞은 다르다</h2><div class="grid g3"><div class="card teal"><div class="k">01</div><h3>소리로 듣기</h3><p>Meta Glasses는 카메라로 보고 안경다리의 스피커로 답한다. 렌즈에 글자가 뜨지 않는다.</p></div><div class="card gold"><div class="k">02</div><h3>화면으로 읽기</h3><p>Meta Ray-Ban Display는 렌즈 안 작은 화면으로 번역이나 메시지를 볼 수 있다.</p></div><div class="card clay"><div class="k">03</div><h3>공간에 겹치기</h3><p>증강현실(AR) 안경은 실제 책상 위에 가상 지구본을 놓은 것처럼 보여 줄 수 있다.</p></div></div><div class="kicker">장소가 아주 시끄럽다면 어떤 방식이 편할까?</div></section>
+<section class="slide"><div class="eyebrow">관찰 · 안경을 벗어서 보여 주기</div><h2>작은 구멍은 모두 카메라일까?</h2><div class="grid g2"><div class="card teal"><div class="k">01</div><h3>입력</h3><p>카메라는 빛을, 마이크는 소리를 받아들인다. 눈동자만 움직이면 카메라도 따라갈까?</p></div><div class="card gold"><div class="k">02</div><h3>출력</h3><p>스피커는 귀 가까이에서 소리를 낸다. 촬영 표시등은 주변 사람에게 촬영 중임을 알린다.</p></div></div><div class="kicker">선생님이 물건을 향해 사진을 찍을 때 표시등이 어디서 켜지는지 보자.</div></section>
+<section class="slide"><div class="eyebrow">작동 원리 · “이게 뭐야?”</div><h2>빛과 소리가 말이 되기까지</h2><div class="grid g3"><div class="card teal"><div class="k">01</div><h3>① 사진과 목소리</h3><p>카메라는 빛을 작은 색 점들의 숫자로 바꾼다. 마이크도 음성을 숫자로 바꾼다.</p></div><div class="card gold"><div class="k">02</div><h3>② 질문과 장면 연결</h3><p>AI는 질문에 맞춰 사진 속 모양과 글자를 살피고, 배운 패턴을 바탕으로 답을 만든다.</p></div><div class="card clay"><div class="k">03</div><h3>③ 답을 소리로</h3><p>만든 문장을 음성으로 바꿔 스피커로 들려준다. 틀린 말도 또렷하게 들릴 수 있다.</p></div></div><div class="kicker">기능에 따라 안경·휴대폰·서버가 일을 나눈다. 인터넷이 끊기면 어떤 기능부터 멈출까?</div></section>
+<section class="slide"><div class="eyebrow">지난 시간 연결 · 에이전트</div><h2>어디부터 AI의 판단이 필요할까?</h2><div class="grid g3"><div class="card teal"><div class="k">01</div><h3>A · 촬영</h3><p>버튼을 눌러 사진을 저장한다.</p></div><div class="card gold"><div class="k">02</div><h3>B · 이해</h3><p>“여기 있는 것 중 물을 담을 수 있는 건 뭐야?”</p></div><div class="card clay"><div class="k">03</div><h3>C · 행동</h3><p>“필요한 물건을 골라 주문해 줘.” 이건 상상 속 기능이다.</p></div></div><details><summary>생각한 뒤 열기</summary><p>A는 카메라만 있어도 된다. B는 장면과 질문을 연결한다. C는 목표에 따라 행동한다. 주문 전에 사람이 확인할 내용은 무엇일까?</p></details></section>
+<section class="slide"><div class="eyebrow">체험 약속 · 한 대로 함께</div><h2>선생님이 쓰고, 우리가 실험한다</h2><div class="grid g3"><div class="card teal"><div class="k">01</div><h3>촬영 전</h3><p>책상 위 물건만 비춘다. 얼굴, 화면, 이름표는 치운다. 녹음이 된다고 알리고 동의를 먼저 구한다.</p></div><div class="card gold"><div class="k">02</div><h3>실험 중</h3><p>한 명만 질문하고 나머지는 예상과 실제 결과를 적는다. 친구가 싫다고 하면 바로 멈춘다.</p></div><div class="card clay"><div class="k">03</div><h3>실험 후</h3><p>교실 밖으로 공유하지 않는다. 촬영물을 확인한 뒤 선생님이 연습 사진과 영상을 정리한다.</p></div></div><div class="kicker">AI 질문에 사진이나 음성이 서버로 전송될 수 있다. 비밀이 담긴 물건은 치우자.</div></section>
+<section class="slide"><div class="eyebrow">기록지 · 종이 한 장</div><h2>먼저 예상하고, 나중에 비교하자</h2><div class="grid g2"><div class="card teal"><div class="k">01</div><h3>종이에 다섯 줄</h3><p>사진 / 영상 / 번역 / 음악 / AI 질문을 한 줄씩 쓴다.</p></div><div class="card gold"><div class="k">02</div><h3>각 줄에 세 칸</h3><p>내 예상 → 실제 결과 → 다음에 바꿀 것. 해 보지 못한 칸은 “미확인”으로 남긴다.</p></div></div><div class="kicker">예시　사진 │ 컵이 가운데 │ 오른쪽 끝에 찍힘 │ 고개를 컵 쪽으로 돌려 보기</div></section>
+<section class="slide"><div class="eyebrow">실험 1 / 5 · 사진</div><h2>눈이 본 곳과 카메라가 본 곳</h2><div class="grid g2"><div class="card teal"><div class="k">01</div><h3>예측</h3><p>책상 왼쪽에 컵, 오른쪽에 연필을 놓는다. 고개는 컵 쪽에 두고 눈만 연필을 본다.</p></div><div class="card gold"><div class="k">02</div><h3>촬영</h3><p>선생님이 촬영 버튼을 짧게 누른다. 사진을 가져와 가운데에 무엇이 찍혔는지 확인한다.</p></div></div><div class="kicker">이번엔 고개를 연필 쪽으로 돌려 찍자. 두 사진에서 달라진 부분은?</div></section>
+<section class="slide"><div class="eyebrow">실험 2 / 5 · 동영상</div><h2>5초 만에 종이컵을 사라지게 하자</h2><div class="grid g2"><div class="card teal"><div class="k">01</div><h3>한 장면으로</h3><p>카메라를 책상에 고정하듯 고개를 멈춘다. 촬영 버튼을 길게 눌러 녹화를 시작한다. 컵을 종이 뒤로 옮긴 뒤 한 번 눌러 멈춘다.</p></div><div class="card gold"><div class="k">02</div><h3>다시 보기</h3><p>영상을 가져와 재생한다. 어느 순간 컵이 안 보였나? 컵이 사라졌다는 증거가 될까?</p></div></div><div class="kicker">마지막 사진 한 장과 동영상이 각각 알려 주는 정보를 비교하자.</div></section>
+<section class="slide"><div class="eyebrow">실험 3 / 5 · 실시간 번역</div><h2>“I saw a bat.”</h2><div class="grid g2"><div class="card teal"><div class="k">01</div><h3>먼저 상상하기</h3><p>무엇을 봤을까? 종이에 그림을 한 개 그리자. 선생님은 앱에서 영어와 한국어를 선택해 실시간 번역을 켠다.</p></div><div class="card gold"><div class="k">02</div><h3>단서 더하기</h3><p>첫 문장을 말한 뒤 “I saw a bat flying out of a cave.”로 바꿔 보자. 번역문을 화면에서 비교한다.</p></div></div><details><summary>두 뜻 확인하기</summary><p>bat는 박쥐일 수도, 야구 방망이일 수도 있다. 동굴에서 날아 나왔다는 단서가 어느 뜻을 도와줬을까? 처음부터 맞혔다면 야구장 문장으로 다시 시험하자.</p></details></section>
+<section class="slide"><div class="eyebrow">실험 4 / 5 · 음악 듣기</div><h2>귀를 막지 않아도 들릴까?</h2><div class="grid g2"><div class="card teal"><div class="k">01</div><h3>작은 소리로 10초</h3><p>번역을 종료한다. 선생님이 휴대폰에서 준비한 음악을 낮은 음량으로 틀고 안경으로 듣는다.</p></div><div class="card gold"><div class="k">02</div><h3>동시에 듣기</h3><p>친구가 책상을 한 번 또는 두 번 가볍게 두드린다. 선생님이 몇 번인지 맞혀 본다. 옆 사람에게도 음악이 들렸나?</p></div></div><div class="kicker">음악을 재생하는 일과 분위기에 맞는 음악을 추천하는 일은 어떻게 다를까?</div></section>
+<section class="slide"><div class="eyebrow">실험 5 / 5 · AI에게 물어보기</div><h2>연필 한 자루를 숨기면?</h2><div class="grid g2"><div class="card teal"><div class="k">01</div><h3>보이는 것</h3><p>연필 세 자루 중 한 자루를 종이로 완전히 가린다. “Hey Meta, 지금 보이는 연필은 몇 자루야?”</p></div><div class="card gold"><div class="k">02</div><h3>알 수 있는 것</h3><p>“종이 밑에 몇 자루가 있는지도 알 수 있어?” 답을 그대로 받아 적고 종이를 걷어 다시 묻는다.</p></div></div><div class="kicker">우리가 아는 정답과 사진 한 장으로 확인할 수 있는 답이 다르다. AI가 모른다고 말했나?</div></section>
+<section class="slide"><div class="eyebrow">결과 회의 · 실제 답과 구분할 것</div><h2>“두 자루가 보이니 모두 두 자루야.”</h2><div class="grid g2"><div class="card teal"><div class="k">01</div><h3>가상 답변에서 찾기</h3><p>관찰한 사실에 밑줄을 긋고, 근거가 부족한 부분에 동그라미를 치자.</p></div><div class="card gold"><div class="k">02</div><h3>더 좋은 답 쓰기</h3><p>무엇을 알고, 무엇을 모르고, 어떻게 확인할 수 있는지 세 문장으로 고친다.</p></div></div><details><summary>예시 보기</summary><p>두 자루가 보입니다. 종이 아래는 보이지 않아 전체 개수는 모릅니다. 종이를 들어 다시 보여 주세요.</p></details></section>
+<section class="slide"><div class="eyebrow">선택 체험 · 영상통화</div><h2>다른 사람에게 내 시야를 빌려준다면?</h2><div class="grid g2"><div class="card teal"><div class="k">01</div><h3>도움이 되는 순간</h3><p>양손으로 종이접기를 하는데 다음 순서가 헷갈린다. 상대방이 내가 접은 모양을 보며 설명해 준다.</p></div><div class="card gold"><div class="k">02</div><h3>먼저 확인할 것</h3><p>상대가 누구인지, 주변에 사람이 있는지, 종이에 이름이 적혀 있는지 확인한다. 오늘은 통화 없이 짝과 말로만 해도 된다.</p></div></div><div class="kicker">한 명은 종이를 접고 한 명은 말로 안내한다. 등지고 한 번, 종이를 보면서 한 번 해 보자.</div></section>
+<section class="slide"><div class="eyebrow">미래 설계 · 10분</div><h2>2035년, 내 안경에 기능 하나를 넣자</h2><div class="grid g3"><div class="card teal"><div class="k">01</div><h3>누구에게?</h3><p>예를 들어 소리를 잘 듣지 못하는 관객에게 공연 대사를 자막으로 보여 준다.</p></div><div class="card gold"><div class="k">02</div><h3>어떤 정보가 필요할까?</h3><p>목소리만 있어도 될까? 카메라도 켜야 할까? 꼭 필요한 정보만 고르자.</p></div><div class="card clay"><div class="k">03</div><h3>어떻게 멈출까?</h3><p>공연이 끝나면 자막과 녹음은 어떻게 될까? 옆 사람이 멈춰 달라고 하면?</p></div></div><div class="kicker">안경을 그리고 센서, 결과가 나오는 곳, 끄는 방법을 화살표로 표시하자.</div></section>
+<section class="slide"><div class="eyebrow">시험 부정행위 논란 · 실제 규정</div><h2>도수 안경인데도 벗어야 할까?</h2><div class="grid g2"><div class="card teal"><div class="k">01</div><h3>실제 사례</h3><p>영국 글래스고대는 교내 시험에서 도수가 있는 스마트 안경까지 금지한다. 모든 학교가 같은 규칙을 쓰는 것은 아니다.</p></div><div class="card gold"><div class="k">02</div><h3>왜 논란이 될까?</h3><p>허락 없이 문제를 촬영하거나 외부 도움을 받으면 공정성이 흔들린다. 반면 시력 보조가 필요한 학생도 있다.</p></div></div><div class="kicker">일반 도수 안경을 미리 준비할 수 없다면 학교는 어떤 대안을 마련해야 할까?</div></section>
+<section class="slide"><div class="eyebrow">역할 토론 · 1분 쓰고 30초씩 말하기</div><h2>한 반에서 같은 규칙을 만들자</h2><div class="grid g3"><div class="card teal"><div class="k">01</div><h3>학생</h3><p>글자가 작아 문제를 읽기 어렵다. 읽어 주기는 허용해도 될까?</p></div><div class="card gold"><div class="k">02</div><h3>출제자</h3><p>영어 듣기 시험과 과학 시험에서 번역 기능의 의미는 같을까?</p></div><div class="card clay"><div class="k">03</div><h3>감독관</h3><p>비싼 안경이 없는 학생도 같은 조건에서 시험을 보려면?</p></div></div><div class="kicker">“이 시험은 ___을 평가하므로 ___까지 허용한다. 필요한 학생에게는 ___을 제공한다.”</div></section>
+<section class="slide"><div class="eyebrow">미래의 시험 · 세 가지 가능성</div><h2>어떤 시험이 내 실력을 보여 줄까?</h2><div class="grid g3"><div class="card teal"><div class="k">01</div><h3>혼자 풀기</h3><p>AI 없이 12 × 3을 계산하고 이유를 그림으로 보여 주기.</p></div><div class="card gold"><div class="k">02</div><h3>AI 오류 찾기</h3><p>AI가 “12개짜리 세 상자는 15개”라고 했다. 틀린 이유를 찾아 고치기.</p></div><div class="card clay"><div class="k">03</div><h3>직접 증명하기</h3><p>상자 수를 네 개로 바꿔도 내 설명이 맞는지 친구의 질문에 답하기.</p></div></div><div class="kicker">세 시험이 각각 확인하는 능력을 한 단어로 적자.</div></section>
+<section class="slide"><div class="eyebrow">출제 미션 · 15분</div><h2>안경을 써도 실력이 드러나는 문제</h2><div class="grid g2"><div class="card teal"><div class="k">01</div><h3>원래 문제</h3><p>“식물은 자라는 데 무엇이 필요한가?” 안경이 답해 주면 시험이 끝난다.</p></div><div class="card gold"><div class="k">02</div><h3>바꾼 문제</h3><p>“빛이 성장에 미치는 영향을 알아볼 실험을 그려라. AI의 제안에서 잘못된 점을 고치고 이유를 말하라.”</p></div></div><div class="kicker">관심 있는 과목으로 한 문제를 바꾸고, AI 허용 범위와 3점짜리 채점 기준을 만들자.</div><details><summary>채점 예시</summary><p>빛만 다르게 한다 1점 · 물과 식물 종류를 같게 하는 이유를 설명한다 1점 · 실제로 무엇을 측정할지 정한다 1점.</p></details></section>
+<section class="slide"><div class="eyebrow">무슨 공부를 해야 할까?</div><h2>안경이 틀렸을 때 알아차리려면</h2><div class="grid g3"><div class="card teal"><div class="k">01</div><h3>기초 지식</h3><p>12 × 3의 크기를 짐작해야 15라는 답을 의심할 수 있다.</p></div><div class="card gold"><div class="k">02</div><h3>질문과 검증</h3><p>“몇 개야?”를 “보이는 개수와 가려진 개수를 구분해 줘”로 바꾼다.</p></div><div class="card clay"><div class="k">03</div><h3>설명과 책임</h3><p>AI의 답에서 무엇을 믿었는지, 무엇을 직접 확인했는지 내 말로 밝힌다.</p></div></div><div class="kicker">이번 주 내가 연습할 것 하나를 골라 언제 어디서 해 볼지 쓰자.</div></section>
+<section class="slide"><div class="eyebrow">마지막 투표 · 처음 쓴 번호를 꺼내자</div><h2>내 생각은 어떻게 바뀌었나?</h2><div class="grid g2"><div class="card teal"><div class="k">01</div><h3>다시 고르기</h3><p>① 시력 교정　② 번역　③ 풀이 제안. 이번에는 시험 과목을 먼저 말하고 선택한다.</p></div><div class="card gold"><div class="k">02</div><h3>퇴장권</h3><p>오늘 확인한 사실 하나, 아직 모르는 것 하나, 안경을 꺼야 할 순간 하나를 적어서 보여 주자.</p></div></div><div class="kicker">번호가 그대로여도 좋다. 처음보다 더 구체적인 이유를 말할 수 있으면 된다.</div></section>
+<section class="slide"><div class="eyebrow">교사용 · 아래 진행표 버튼으로 첫 장 복귀</div><h2>안경 한 대로 진행하는 120분</h2><div class="grid g3"><div class="card teal"><div class="k">01</div><h3>시작 전 3분</h3><p>안경 충전·페어링, Meta AI 앱의 번역 언어와 음악 출력을 확인한다. 교사 착용 시연(13세 이상용). 컵·연필 3개·종이·펜을 준비하고 알림을 끈다.</p></div><div class="card gold"><div class="k">02</div><h3>전반 60분</h3><p>투표·원리 15분 → 약속·기록지 5분 → 실험 5개 각 7분 → 결과 비교 5분. 질문자·기록자·검증자를 매번 교대한다.</p></div><div class="card clay"><div class="k">03</div><h3>후반 60분</h3><p>휴식 5분 → 시야 공유 놀이 5분 → 안경 설계 10분 → 시험 토론 15분 → 문제 만들기 15분 → 공부 계획·퇴장권 10분.</p></div></div><details><summary>화면 공유와 대체 활동 · 한 기능에 1분 이상 막히면 전환</summary><p>같은 Wi-Fi에서 iPhone 제어 센터 → 화면 미러링 → AirPlay 수신이 켜진 Mac. 사진·영상은 앱으로 가져와 보여 주고 번역은 앱의 글을 보여 준다. AI 답은 교사가 따라 말한다. 실시간 시점은 별도 동의와 수신 계정이 있는 경우에만 WhatsApp·Instagram·Messenger 영상통화로 미리 시험한다. 통화에 AI 답이나 음악이 함께 나오는 것으로 가정하지 않는다.<br>연결 실패 시 휴대폰 카메라로 컵을 찍고, 번역은 두 문장을 직접 비교한다. 음악은 휴대폰 스피커로 바꾸고, 질문은 가상 답변을 분석한다. 60분 수업은 도입 10분, 실험 25분, 시험 토론 15분, 출제와 정리 10분.</p></details><details><summary>공식 자료 · 기종과 앱 버전에 따라 기능이 달라질 수 있음</summary><p><a href="https://www.meta.com/kr/ai-glasses/meta-glasses/adventurer-black-clear/" target="_blank" rel="noopener">Meta Glasses와 영상통화</a> · <a href="https://about.fb.com/news/2025/09/meta-ray-ban-display-ai-glasses-emg-wristband/" target="_blank" rel="noopener">렌즈 디스플레이</a> · <a href="https://about.fb.com/ko/news/2026/07/korean-live-translation-comes-to-ray-ban-meta-and-oakley-meta/" target="_blank" rel="noopener">한국어 번역 안내 · Ray-Ban 및 Oakley 사례</a> · <a href="https://www.gla.ac.uk/myglasgow/studentconduct/academicmisconduct/forstudents/conductinoncampusexams/" target="_blank" rel="noopener">글래스고대 시험 규정</a> · <a href="https://support.apple.com/ko-kr/102661" target="_blank" rel="noopener">AirPlay</a></p></details></section></div><nav class="tools"><button id="prev" aria-label="이전">←</button><button id="next" aria-label="다음">→</button><button id="guide">진행표 ↔ 첫 장</button></nav>
 <script>
-  const slides=Array.from(document.querySelectorAll('.slide'));const bar=document.getElementById('bar'),count=document.getElementById('count');let i=0;const pad=n=>String(n).padStart(2,'0');function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.classList.toggle('active',k===i));bar.style.width=((i+1)/slides.length*100)+'%';count.textContent=pad(i+1)+' / '+pad(slides.length)}
-  document.addEventListener('keydown',e=>{if(['ArrowRight','ArrowDown',' ','PageDown','Enter'].includes(e.key)){e.preventDefault();show(i+1)}if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){e.preventDefault();show(i-1)}if(e.key==='Home')show(0);if(e.key==='End')show(slides.length-1)});document.getElementById('deck').addEventListener('click',e=>show(e.clientX<window.innerWidth*.28?i-1:i+1));let x0=null;document.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});document.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>45)show(dx<0?i+1:i-1);x0=null},{passive:true});show(0);
-</script>
-</body>
-</html>
+const slides=[...document.querySelectorAll('.slide')],last=slides.length-1;
+let i=0;
+function show(n){
+ i=Math.min(last,Math.max(0,n));
+ slides.forEach((s,k)=>s.classList.toggle('active',k===i));
+ slides[i].scrollTop=0;
+ document.querySelector('#bar').style.width=100*(i+1)/slides.length+'%';
+ document.querySelector('#count').textContent=(i+1)+' / '+slides.length;
+ history.replaceState(null,'',i===last && document.querySelector('#guide')?'#teacher':'#'+(i+1));
+}
+function openSlide(){show(location.hash==='#teacher'?last:(Number(location.hash.slice(1))||1)-1)}
+window.addEventListener('hashchange',openSlide);openSlide();
+document.querySelector('#prev').onclick=()=>show(i-1);
+document.querySelector('#next').onclick=()=>show(i+1);
+document.querySelector('#guide')?.addEventListener('click',()=>show(i===last?0:last));
+document.addEventListener('keydown',e=>{
+ if(e.target.closest('button,summary,a')&&['Enter',' '].includes(e.key))return;
+ if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();show(i+1)}
+ if(['ArrowLeft','PageUp'].includes(e.key))show(i-1);
+ if(e.key==='Home')show(0);if(e.key==='End')show(last);
+});
+document.querySelector('.deck').onclick=e=>{
+ if(!e.target.closest('a,button,details')&&!window.getSelection().toString())show(i+(e.clientX<innerWidth*.25?-1:1))
+};
+</script></body></html>

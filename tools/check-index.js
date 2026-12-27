@@ -33,13 +33,14 @@ for (const item of items) {
   for (const link of item.links || []) {
     if (!/^w[\d-]/.test(link.href)) continue;
 
-    if (!fs.existsSync(link.href)) {
+    const filename = link.href.split(/[?#]/)[0];
+    if (!fs.existsSync(filename)) {
       console.error(`없는 파일: ${item.wk} → ${link.href}`);
       problems++;
       continue;
     }
 
-    const page = fs.readFileSync(link.href, 'utf8');
+    const page = fs.readFileSync(filename, 'utf8');
     const title = (page.match(/<title>([^<]+)<\/title>/) || [])[1] || '';
     if (!title.includes(item.wk)) {
       console.error(`주차 엇갈림: ${item.wk} → ${link.href} (실제 내용: ${title})`);
